@@ -31,14 +31,16 @@ meituan_ip_loc_api = 'https://apimobile.meituan.com/locate/v2/ip/loc?rgeo=true&i
 #amap_ip_loc_api   = 'http://restapi.amap.com/v3/ip?key={}&ip={}'    # IP location V3, only to city range
 #amap_ip_loc_api   = 'http://restapi.amap.com/v4/ip?key={}&ip={}'    # IP location V4, seems disabled (no keep-alive)
 amap_ip_loc_api   = 'https://restapi.amap.com/v5/ip?key={}&ip={}&type=4'             # IP location V5, amap
-#amap_ip_loc_api   = 'https://restapi.amap.com/v5/ip/location?key={}&ip={}&type=4'    # IP location V5, amap + ipplus360, need priv key
+#amap_ip_loc_api   = 'https://restapi.amap.com/v5/ip/location?key={}&ip={}&type=4'    # IP location V5, amap + ipplus360, need special key
 amap_ip_loc_web   = 'https://webapi.amap.com/maps/ipLocation?key={}&callback=jsonp_1234' # IP location for js sdk, seems no help
 amap_location_api = 'http://ditu.amap.com/service/regeo?latitude={}&longitude={}'
 
 # [bts]     format: mcc,mnc,lac,cellid,rssi
-# [nearbts] format: bts1|bts2|bts3  (it's optional)
+# [nearbts] format: bts1|bts2|bts3  (optional)
+# [network] format: GSM/GPRS/EDGE/HSUPA/HSDPA/WCDMA (optional)
 #           example: bts=460,01,6180,184591471,-100
 amap_cell_loc_api = 'http://apilocate.amap.com/position?accesstype=0&cdma=0&key={}&bts={}'
+amap_cell_loc_api2= 'http://apilocate.amap.com/v5/position/IoT?accesstype=0&cdma=0&key={}&network={}&bts={}'  # support 5G/NR, need special key
 
 # [macs]    format: mac|mac|mac, shall have at least 2 mac_addr
 # [mac]     format: essid,rssi,ssid
@@ -429,7 +431,7 @@ def route_wifi_location(args):
         abort(500, 'wrong params')
     elif len(essids) == 1:
         #essids.append("ff:ff:ff:ff:ff:ff,-60,NoSSID")  # fake mac
-        essids.append("12:34:56:78:90:11,-60,NoSSID")   # fake mac
+        essids.append("12:34:56:78:90:10,-60,NoSSID")   # fake mac
 
     return query_wifi_cell_location(essids, request.user_agent, is_wifi=True)
 
