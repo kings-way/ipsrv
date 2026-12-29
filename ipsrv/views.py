@@ -28,9 +28,10 @@ requests_session = requests.session()
 
 meituan_ip_loc_api = 'https://apimobile.meituan.com/locate/v2/ip/loc?rgeo=true&ip={}'
 
-amap_ip_loc_api   = 'http://restapi.amap.com/v3/ip?key={}&ip={}'    # IP location V3, only to city range
+#amap_ip_loc_api   = 'http://restapi.amap.com/v3/ip?key={}&ip={}'    # IP location V3, only to city range
 #amap_ip_loc_api   = 'http://restapi.amap.com/v4/ip?key={}&ip={}'    # IP location V4, seems disabled (no keep-alive)
-#amap_ip_loc_api   = 'https://restapi.amap.com/v5/ip/location?key={}&ip={}&type=4'    # IP location V5, amap + ipplus360
+amap_ip_loc_api   = 'https://restapi.amap.com/v5/ip?key={}&ip={}&type=4'             # IP location V5, amap
+#amap_ip_loc_api   = 'https://restapi.amap.com/v5/ip/location?key={}&ip={}&type=4'    # IP location V5, amap + ipplus360, need priv key
 amap_ip_loc_web   = 'https://webapi.amap.com/maps/ipLocation?key={}&callback=jsonp_1234' # IP location for js sdk, seems no help
 amap_location_api = 'http://ditu.amap.com/service/regeo?latitude={}&longitude={}'
 
@@ -144,8 +145,9 @@ def get_ip_location(ip):
         if data['status'] == "0":
             return -2, "Upstream API result error: code: %s, msg: %s, url: %s" % \
                     (data['infocode'], data['info'], resp.url.split('?')[0])
+        dist = ", {}".format(data['district']) if 'district' in data and len(data['district']) > 0 else ''
         if len(data['province']) > 0 and len(data['city']) > 0:
-            return -3, "{}, {}".format(data['province'], data['city'])
+            return -3, "{}, {}{}".format(data['province'], data['city'], dist)
         else:
             return -3, "-"
 
@@ -174,8 +176,8 @@ def get_ip_location_meituan(ip):
 def get_high_precision_location(ip):
     global requests_session
     global amap_location_api
-    #ret = get_ip_location(ip)
-    ret = get_ip_location_meituan(ip)
+    ret = get_ip_location(ip)
+    #ret = get_ip_location_meituan(ip)
     if ret[0] == -1 or ret[0] == -2:
         return ret
     # for amap ip api v3
