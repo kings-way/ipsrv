@@ -428,7 +428,8 @@ def route_wifi_location(args):
     if len(essids) == 0:
         abort(500, 'wrong params')
     elif len(essids) == 1:
-        essids.append("ff:ff:ff:ff:ff:ff,-60,NoSSID")
+        #essids.append("ff:ff:ff:ff:ff:ff,-60,NoSSID")  # fake mac
+        essids.append("12:34:56:78:90:11,-60,NoSSID")   # fake mac
 
     return query_wifi_cell_location(essids, request.user_agent, is_wifi=True)
 
